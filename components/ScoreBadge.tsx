@@ -1,82 +1,52 @@
-import { Text, View } from "react-native";
-
-import {
-  getEcoScoreColor,
-  getNutriScoreColor,
-} from "../utils/scores";
+import { StyleSheet, Text, View } from "react-native";
 
 type Props = {
-  label: string;
-  value: string;
+  title: string;
+  value: string | null;
+  backgroundColor: string;
+  textColor: string;
 };
 
 export default function ScoreBadge({
-  label,
+  title,
   value,
+  backgroundColor,
+  textColor,
 }: Props) {
-  const normalizedLabel =
-    label.toLowerCase();
-
-  const isNutri =
-    normalizedLabel.includes("nutri");
-
-  const backgroundColor = isNutri
-    ? getNutriScoreColor(value)
-    : getEcoScoreColor(value);
+  const displayValue =
+    !value || value.toLowerCase() === "not-applicable"
+      ? "N/A"
+      : value.toUpperCase();
 
   return (
-    <View
-      style={{
-        width: 95,
+    <View style={[styles.container, { backgroundColor }]}>
+      <Text style={[styles.label, { color: textColor }]}>{title}</Text>
 
-        height: 50,
-
-        borderRadius: 6,
-
-        backgroundColor,
-
-        paddingHorizontal: 10,
-
-        paddingVertical: 8,
-
-        justifyContent: "space-between",
-
-        marginRight: 10,
-      }}
-    >
-      <Text
-        style={{
-          color: isNutri
-            ? "white"
-            : "#4B5563",
-
-          fontSize: 11,
-
-          fontWeight: "700",
-
-          lineHeight: 10,
-        }}
-      >
-        {isNutri
-          ? "NUTRI-SCORE"
-          : "ECO-SCORE"}
-      </Text>
-
-      <Text
-        style={{
-          color: isNutri
-            ? "white"
-            : "#4B5563",
-
-          fontSize: 15,
-
-          fontWeight: "800",
-
-          lineHeight: 22,
-        }}
-      >
-        {value}
-      </Text>
+      <Text style={[styles.value, { color: textColor }]}>{displayValue}</Text>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    width: 95,
+    height: 50,
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    justifyContent: "space-between",
+    marginRight: 10,
+  },
+
+  label: {
+    fontSize: 11,
+    fontWeight: "700",
+    lineHeight: 10,
+  },
+
+  value: {
+    fontSize: 15,
+    fontWeight: "800",
+    lineHeight: 22,
+  },
+});

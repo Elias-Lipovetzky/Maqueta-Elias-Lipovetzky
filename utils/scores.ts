@@ -1,46 +1,46 @@
-export function getNutriScoreColor(score: string) {
-  switch (score.toUpperCase()) {
+export function getNutriScoreColor(score: string | null) {
+  switch (score?.toUpperCase()) {
     case "A":
-      return "#16A34A";
+      return "#2E7D32";
 
     case "B":
-      return "#22C55E";
+      return "#43A047";
 
     case "C":
-      return "#EAB308";
+      return "#F9A825";
 
     case "D":
-      return "#F97316";
+      return "#F57C00";
 
     case "E":
-      return "#DC2626";
+      return "#D32F2F";
 
     default:
-      return "#9CA3AF";
+      return "#9E9E9E";
   }
 }
 
-export function getEcoScoreColor(score: string) {
-  switch (score.toUpperCase()) {
+export function getEcoScoreColor(score: string | null) {
+  switch (score?.toUpperCase()) {
     case "A+":
-      return "#58d614";
+      return "#1B5E20";
 
     case "A":
-      return "#4ADE80";
+      return "#2E7D32";
 
     case "B":
-      return "#86EFAC";
+      return "#43A047";
 
     case "C":
-      return "#FACC15";
+      return "#F9A825";
 
     case "D":
-      return "#FB923C";
+      return "#F57C00";
 
     case "E":
-      return "#EF4444";
+      return "#D32F2F";
 
     default:
-      return "#9CA3AF";
+      return "#9E9E9E";
   }
 }

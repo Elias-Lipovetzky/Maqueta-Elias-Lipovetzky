@@ -1,43 +1,59 @@
-import {
-    TextInput,
-    View,
-} from "react-native";
+import { StyleSheet, TextInput, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 
-export default function SearchBar() {
+type Props = {
+  value: string;
+
+  onChangeText: (text: string) => void;
+
+  onSubmitEditing?: () => void;
+
+  placeholder?: string;
+};
+
+export default function SearchBar({
+  value,
+  onChangeText,
+  onSubmitEditing,
+  placeholder = "Search products...",
+}: Props) {
   return (
-    <View
-      style={{
-        backgroundColor: "white",
-
-        borderRadius: 20,
-
-        paddingHorizontal: 16,
-
-        paddingVertical: 14,
-
-        flexDirection: "row",
-
-        alignItems: "center",
-
-        marginBottom: 24,
-      }}
-    >
-      <Ionicons
-        name="search"
-        size={20}
-        color="gray"
-      />
+    <View style={styles.container}>
+      <Ionicons name="search" size={20} color="gray" />
 
       <TextInput
-        placeholder="Search products..."
-        style={{
-          marginLeft: 10,
-          flex: 1,
-          fontSize: 16,
-        }}
+        style={styles.input}
+        value={value}
+        placeholder={placeholder}
+        onChangeText={onChangeText}
+        onSubmitEditing={onSubmitEditing}
+        returnKeyType="search"
       />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+
+    alignItems: "center",
+
+    backgroundColor: "white",
+
+    borderRadius: 20,
+
+    paddingHorizontal: 16,
+
+    paddingVertical: 14,
+  },
+
+  input: {
+    flex: 1,
+
+    marginLeft: 10,
+
+    fontSize: 16,
+  },
+});

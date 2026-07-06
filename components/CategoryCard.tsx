@@ -1,45 +1,45 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { Text, TouchableOpacity } from "react-native";
+import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
 type Props = {
   title: string;
   color: string;
+  onPress?: () => void;
 };
 
-export default function CategoryCard({
-  title,
-  color,
-}: Props) {
-  const gradientStart = color + "CC";
+export default function CategoryCard({ title, color, onPress }: Props) {
+  const gradientStart = `${color}CC`;
 
   return (
-    <TouchableOpacity
-      style={{
-        flex: 1,
-        margin: 8,
-      }}
-    >
+    <TouchableOpacity style={styles.container} onPress={onPress}>
       <LinearGradient
-        colors={[gradientStart,color]}
+        colors={[gradientStart, color]}
         start={{ x: 0, y: 0 }}
-        end={{ x: 0.6, y: 0.6}}
-        style={{
-          padding: 20,
-          borderRadius: 20,
-          minHeight: 120,
-          justifyContent: "flex-end",
-        }}
+        end={{ x: 0.6, y: 0.6 }}
+        style={styles.gradient}
       >
-        <Text
-          style={{
-            color: "white",
-            fontSize: 18,
-            fontWeight: "700",
-          }}
-        >
-          {title}
-        </Text>
+        <Text style={styles.title}>{title}</Text>
       </LinearGradient>
     </TouchableOpacity>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    margin: 8,
+  },
+
+  gradient: {
+    padding: 20,
+    borderRadius: 20,
+    minHeight: 120,
+    justifyContent: "flex-end",
+  },
+
+  title: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "700",
+  },
+});

@@ -1,87 +1,71 @@
-import {
-    Text,
-    View,
-} from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 type Props = {
   ingredients: string[];
-
-  allergens: string;
+  allergens: string[];
 };
 
-export default function IngredientsCard({
-  ingredients,
-  allergens,
-}: Props) {
+export default function IngredientsCard({ ingredients, allergens }: Props) {
   return (
-    <View
-      style={{
-        backgroundColor: "#F7F7F7",
+    <View style={styles.container}>
+      <Text style={styles.title}>Ingredients</Text>
 
-        borderRadius: 24,
-
-        padding: 22,
-
-        marginTop: 24,
-      }}
-    >
-      <Text
-        style={{
-          fontSize: 22,
-
-          fontWeight: "800",
-
-          marginBottom: 18,
-        }}
-      >
-        Ingredients
+      <Text style={styles.ingredients}>
+        {ingredients.length > 0
+          ? ingredients.join(", ")
+          : "No ingredient information available."}
       </Text>
 
-      <Text
-        style={{
-          fontSize: 16,
+      {allergens && (
+        <View style={styles.warningContainer}>
+          <Text style={styles.warningTitle}>Allergen Warning</Text>
 
-          lineHeight: 26,
-
-          color: "#444",
-        }}
-      >
-        {ingredients.join(", ")}
-      </Text>
-
-      <View
-        style={{
-          backgroundColor: "#FEF2F2",
-
-          borderRadius: 16,
-
-          padding: 16,
-
-          marginTop: 22,
-        }}
-      >
-        <Text
-          style={{
-            color: "#DC2626",
-
-            fontWeight: "700",
-
-            marginBottom: 6,
-          }}
-        >
-          Allergen Warning
-        </Text>
-
-        <Text
-          style={{
-            color: "#7F1D1D",
-
-            lineHeight: 22,
-          }}
-        >
-          {allergens}
-        </Text>
-      </View>
+          <Text style={styles.warningText}>
+            {allergens.length > 0
+              ? allergens.join(", ")
+              : "No allergens declared."}
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: "#F7F7F7",
+    borderRadius: 24,
+    padding: 22,
+    marginTop: 24,
+  },
+
+  title: {
+    fontSize: 22,
+    fontWeight: "800",
+    marginBottom: 18,
+  },
+
+  ingredients: {
+    fontSize: 16,
+    lineHeight: 26,
+    color: "#444",
+  },
+
+  warningContainer: {
+    backgroundColor: "#FEF2F2",
+    borderRadius: 16,
+    padding: 16,
+    marginTop: 22,
+  },
+
+  warningTitle: {
+    color: "#DC2626",
+    fontWeight: "700",
+    marginBottom: 6,
+  },
+
+  warningText: {
+    color: "#7F1D1D",
+    lineHeight: 22,
+  },
+});
